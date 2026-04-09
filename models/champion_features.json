@@ -1,0 +1,10 @@
+[
+    "Air temperature",
+    "Process temperature",
+    "Rotational speed",
+    "Torque",
+    "Tool wear",
+    "temp_delta",
+    "power_efficiency",
+    "type_encoded"
+]

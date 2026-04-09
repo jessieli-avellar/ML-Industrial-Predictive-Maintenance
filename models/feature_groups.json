@@ -1,0 +1,57 @@
+{
+    "Linear_Filter": [
+        "Process temperature",
+        "Rotational speed",
+        "Tool wear",
+        "temp_delta",
+        "power_efficiency",
+        "type_encoded"
+    ],
+    "Non_Linear_MI": [
+        "Air temperature",
+        "Process temperature",
+        "Rotational speed",
+        "Torque",
+        "Tool wear",
+        "temp_delta"
+    ],
+    "Lasso_L1": [
+        "power_efficiency",
+        "temp_delta",
+        "Tool wear",
+        "Rotational speed",
+        "Torque"
+    ],
+    "RFECV": [
+        "Air temperature",
+        "Rotational speed",
+        "Torque",
+        "Tool wear",
+        "temp_delta",
+        "power_efficiency",
+        "type_encoded"
+    ],
+    "Boruta_Final": [
+        "Air temperature",
+        "Process temperature",
+        "Rotational speed",
+        "Torque",
+        "Tool wear",
+        "temp_delta",
+        "power_efficiency",
+        "type_encoded"
+    ],
+    "Permutation_Importance": [
+        "Rotational speed",
+        "temp_delta",
+        "Tool wear",
+        "power_efficiency"
+    ],
+    "Feature_Importance": [
+        "temp_delta",
+        "Tool wear",
+        "power_efficiency",
+        "Torque",
+        "Rotational speed"
+    ]
+}
