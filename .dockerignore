@@ -1,0 +1,7 @@
+# .dockerignore
+.git
+.ipynb_checkpoints
+__pycache__
+venv/
+myenv/
+*.log

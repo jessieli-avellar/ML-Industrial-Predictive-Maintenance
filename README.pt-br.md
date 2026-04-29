@@ -89,37 +89,63 @@ Para garantir que o modelo permanecesse leve para deploy em **Edge Computing** s
 
 ## 🔧 Instalação e Uso
 
-### **1. Configuração do Ambiente**
+Para reproduzir este projeto ou explorar os notebooks, você pode configurar um ambiente local ou utilizar o **Docker** para uma experiência isolada e sem complicações.
+
+### **1. Clonar o Repositório**
 
 ```bash
-# Clone o repositório
 git clone https://github.com/seu-usuario/ML-Industrial-Predictive-Maintenance-Pipeline.git
 cd ML-Industrial-Predictive-Maintenance-Pipeline
-
-# Crie um ambiente virtual e instale as dependências
-pip install -r requirements.txt
 ```
 
-### **2. Executando o Pipeline**
+### **2. Escolha seu Ambiente**
 
-O projeto é modularizado para garantir um workflow limpo. Execute os notebooks sequencialmente de **01 a 04** para garantir a integridade do pipeline.
+#### **Opção A: Usando Docker (Recomendado)**
+Esta é a maneira mais rápida de evitar conflitos de dependências. O Docker inicia um ambiente Jupyter containerizado com todas as bibliotecas pré-instaladas.
 
-**Ordem do Pipeline:**  
-`01 (Ingestion)` → `02 (Selection)` → `03 (Tournament)` → `04 (Impact / Refinement)`
+1. **Construir a imagem (Build):**
+   ```bash
+   docker build -t predictive-maintenance-ml .
+   ```
+2. **Rodar o container:**
+   ```bash
+   docker run -p 8888:8888 predictive-maintenance-ml
+   ```
+3. **Acesso:** Abra seu navegador e acesse `http://localhost:8888`.
 
-> **Importante:** Siga esta ordem estritamente para evitar erros de dependência de arquivos. Cada etapa gera artefatos específicos (arquivos Parquet), configurações (JSON) e binários de modelos necessários para os passos seguintes.
+#### **Opção B: Configuração Local (Manual)**
+1. **Criar um ambiente virtual:**
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # No Windows: venv\Scripts\activate
+   ```
+2. **Instalar dependências:**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-### **3. Usando o Modelo Pré-treinado**
+### **3. Executando o Pipeline**
 
-Você pode carregar o modelo final calibrado para predições em tempo real:
+O projeto segue uma estrutura modular para garantir um fluxo de trabalho robusto. Execute os notebooks sequencialmente de **01 a 04** para manter a integridade do pipeline.
+
+**Fluxo do Pipeline:** `01_Data_Ingestion` → `02_Feature_Selection` → `03_Model_Tournament` → `04_Impact_Analysis`
+
+> [!IMPORTANT]  
+> **Execução Sequencial:** Por favor, siga esta ordem rigorosamente. Cada etapa gera artefatos específicos (arquivos Parquet), configurações (JSON) e binários de modelos necessários para as etapas seguintes.
+
+### **4. Usando o Modelo Pré-treinado**
+
+O modelo final calibrado está armazenado em um pacote pronto para produção:
 
 ```python
 import joblib
 
-# Carrega o pacote pronto para produção
+# Carregar o pacote do modelo
 model_package = joblib.load('models/lgbm_calibrated_v1.joblib')
 
-# Prediz a probabilidade de falha
-# O input deve seguir o esquema das 'champion_features'
+# Predizer a probabilidade de falha
+# Garanta que os dados de entrada sigam o esquema das 'champion_features'
 prediction = model_package.predict_proba(new_sensor_data)
 ```
+
+---

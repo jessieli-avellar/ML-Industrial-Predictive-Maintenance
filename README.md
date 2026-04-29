@@ -81,49 +81,66 @@ To ensure the model remained lightweight for **Edge Computing** deployment witho
 
 
 ---
+
 ## 🔧 Installation & Usage
 
+To reproduce this project or explore the notebooks, you can either set up a local environment or use **Docker** for a seamless, isolated experience.
 
-To reproduce this project or use the trained model, follow these steps:
+### **1. Clone the Repository**
 
-### **1. Environment Setup**
-
-Bash
-
-```
-# Clone the repository
+```bash
 git clone https://github.com/your-username/ML-Industrial-Predictive-Maintenance-Pipeline.git
 cd ML-Industrial-Predictive-Maintenance-Pipeline
-
-# Create a virtual environment and install dependencies
-pip install -r requirements.txt
 ```
 
-### **2. Running the Pipeline**
+### **2. Choose Your Environment**
 
-The project is modularized to ensure a clean workflow. Run the notebooks sequentially from **01 to 04** to ensure pipeline integrity—from initial data ingestion through to the final financial impact analysis.
+#### **Option A: Using Docker (Recommended)**
+This is the fastest way to avoid dependency conflicts. It launches a containerized Jupyter environment with all libraries pre-installed.
 
-**Pipeline Order:**  
-`01 (Ingestion)` → `02 (Selection)` → `03 (Tournament)` → `04 (Impact / Refinement)`
+1. **Build the image:**
+   ```bash
+   docker build -t predictive-maintenance-ml .
+   ```
+2. **Run the container:**
+   ```bash
+   docker run -p 8888:8888 predictive-maintenance-ml
+   ```
+3. **Access:** Open your browser and go to `http://localhost:8888`.
 
-> **Important:** Please follow this order strictly to avoid file dependency errors. Each stage generates specific data artifacts (Parquet files), configurations (JSON), and model binaries required for the subsequent steps.
+#### **Option B: Local Setup (Manual)**
+1. **Create a virtual environment:**
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   ```
+2. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
+### **3. Running the Pipeline**
 
-### **3. Using the Pre-trained Model**
+The project follows a modular structure to ensure a robust workflow. Run the notebooks sequentially from **01 to 04** to maintain pipeline integrity.
 
-You can load the final calibrated model for real-time predictions:
+**Pipeline Flow:** `01_Data_Ingestion` → `02_Feature_Selection` → `03_Model_Tournament` → `04_Impact_Analysis`
 
-Python
+> [!IMPORTANT]  
+> **Sequential Execution:** Please follow this order strictly. Each stage generates specific artifacts (Parquet files), configurations (JSON), and model binaries required for the subsequent steps.
 
-```
+### **4. Using the Pre-trained Model**
+
+The final calibrated model is stored in a production-ready package:
+
+```python
 import joblib
 
-# Load the production-ready package
+# Load the model package
 model_package = joblib.load('models/lgbm_calibrated_v1.joblib')
 
 # Predict probability of failure
-# Input must follow the 'champion_features' schema
+# Ensure input data matches the 'champion_features' schema
 prediction = model_package.predict_proba(new_sensor_data)
-
-
 ```
+
+---
